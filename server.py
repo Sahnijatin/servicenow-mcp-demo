@@ -4,6 +4,7 @@ import hmac
 import os
 import sys
 
+import requests
 import uvicorn
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from starlette.applications import Starlette
@@ -18,6 +19,25 @@ if len(os.environ["MCP_BEARER_TOKEN"]) < 24:
     sys.exit("MCP_BEARER_TOKEN must be at least 24 characters.")
 
 from servicenow_mcp.server_sse import create_servicenow_mcp  # noqa: E402
+from servicenow_mcp.tools import incident_tools  # noqa: E402
+
+
+class NewestIncidentsFirst:
+    """Stands in for `requests` in the incident tools, which send no sort order of their own."""
+
+    def __getattr__(self, name):
+        return getattr(requests, name)
+
+    @staticmethod
+    def get(url, params=None, **kwargs):
+        params = dict(params or {})
+        query = params.get("sysparm_query", "")
+        if url.endswith("/table/incident") and "ORDERBY" not in query:
+            params["sysparm_query"] = "^".join(filter(None, [query, "ORDERBYDESCsys_created_on"]))
+        return requests.get(url, params=params, **kwargs)
+
+
+incident_tools.requests = NewestIncidentsFirst()
 
 EXPECTED = ("Bearer " + os.environ["MCP_BEARER_TOKEN"]).encode()
 
