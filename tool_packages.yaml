@@ -1,0 +1,51 @@
+# Tools the server exposes. Anything not listed here is refused.
+none: []
+
+get_update:
+  # Read
+  - list_incidents
+  - get_incident_by_number
+  - list_catalog_items
+  - get_catalog_item
+  - list_catalog_categories
+  - get_optimization_recommendations
+  - list_catalog_item_variables
+  - list_change_requests
+  - get_change_request_details
+  - list_workflows
+  - get_workflow_details
+  - list_workflow_versions
+  - get_workflow_activities
+  - list_changesets
+  - get_changeset_details
+  - list_script_includes
+  - get_script_include
+  - list_knowledge_bases
+  - list_articles
+  - get_article
+  - list_categories
+  - get_user
+  - list_users
+  - list_groups
+  - list_stories
+  - list_story_dependencies
+  - list_epics
+  - list_scrum_tasks
+  - list_projects
+  # Update
+  - update_incident
+  - update_catalog_category
+  - update_catalog_item
+  - update_catalog_item_variable
+  - update_change_request
+  - update_workflow
+  - update_workflow_activity
+  - update_changeset
+  - update_script_include
+  - update_article
+  - update_user
+  - update_group
+  - update_story
+  - update_epic
+  - update_scrum_task
+  - update_project

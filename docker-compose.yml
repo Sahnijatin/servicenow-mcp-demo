@@ -1,0 +1,13 @@
+services:
+  servicenow-mcp:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:9005:9005"
+    restart: unless-stopped
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://servicenow-mcp:9005
+    depends_on:
+      - servicenow-mcp
+    restart: unless-stopped
